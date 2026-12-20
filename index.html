@@ -514,11 +514,15 @@
             /* drop shadow atrás da pasta: cai sobre a pasta anterior (atrás), não afeta o fundo */
             box-shadow: -8px 14px 28px rgba(0, 0, 0, 0.55);
             border-radius: 4px 10px 10px 4px;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin-right 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         /* primeira pasta: capa larga com o rótulo "Posters" (mesmas medidas da referência: 260px) */
-        .folders > .folder:first-child { --f: clamp(170px, 13.5vw, 260px); }
+        .folder.is-cover { --f: clamp(170px, 13.5vw, 260px); }
+
+        /* segunda fileira de pastas (novos posters) */
+        .folders + .folders { margin-top: clamp(16px, 1.5vw, 26px); }
 
         .folder:hover { transform: translateY(-8px); }
         .folder:focus-visible { box-shadow: -12px 16px 34px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--pink); }
@@ -566,7 +570,7 @@
         }
 
         /* rótulo no topo da capa e alinhado à esquerda, como na referência (não centralizado) */
-        .folders > .folder:first-child .folder-front {
+        .folder.is-cover .folder-front {
             align-items: flex-start;
             justify-content: flex-start;
             padding-top: clamp(24px, 3vw, 56px);
@@ -599,6 +603,12 @@
         .folder.open .folder-sheet { width: calc(var(--fh) * var(--r)); }
         .folder.open { z-index: 20; transform: translateY(-8px); }
         .folder:hover { z-index: 15; }
+
+        /* em telas estreitas o pôster aberto cobre os vizinhos em vez de empurrar a fileira (evita quebrar a linha) */
+        @media (max-width: 1000px) {
+            .folders { flex-wrap: nowrap; }
+            .folder.open { margin-right: calc(clamp(72px, 6.4vw, 122px) - var(--fh) * var(--r)); }
+        }
 
         /* ============ Fontes Redaction (logo do Sofazinho) ============ */
         @font-face { font-family: 'Redaction10'; src: url("projects/sofazinho/fonts/Redaction10-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -756,6 +766,8 @@
         .posters-carousel { display: none; }
 
         .posters-carousel { margin: clamp(20px, 2.4vw, 34px) calc(-1 * clamp(20px, 3.4vw, 66px)) 0; }
+
+        .posters-track { animation-duration: 57s; }
 
         .posters-track img { height: clamp(300px, 66vw, 470px); }
 
@@ -1255,7 +1267,7 @@
             <h2 class="posters-head"><span class="blink-paren posters-paren">(</span><span class="posters-title">Posters</span><span class="blink-paren posters-paren">)</span></h2>
             <p class="sz-desc posters-desc" data-i18n="postersDesc">Projetos fan-made que criei para artistas e temas de que gosto.</p>
             <div class="folders">
-                <div class="folder" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
+                <div class="folder is-cover" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
                     <span class="folder-tab" aria-hidden="true"></span>
                     <span class="folder-front"><span class="folder-label">Posters</span></span>
                     <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-1.webp" alt="Poster 1"></span>
@@ -1285,6 +1297,10 @@
                     <span class="folder-front"></span>
                     <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-6.webp" alt="Poster 6"></span>
                 </div>
+            </div>
+
+            <!-- segunda fileira: posters 7 a 13 (série Kim Petras na ordem 1..5) -->
+            <div class="folders folders-second">
                 <div class="folder" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
                     <span class="folder-tab" aria-hidden="true"></span>
                     <span class="folder-front"></span>
@@ -1294,6 +1310,31 @@
                     <span class="folder-tab" aria-hidden="true"></span>
                     <span class="folder-front"></span>
                     <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-8.webp" alt="Poster 8"></span>
+                </div>
+                <div class="folder" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
+                    <span class="folder-tab" aria-hidden="true"></span>
+                    <span class="folder-front"></span>
+                    <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-9.webp" alt="Poster 9 — Kim Petras"></span>
+                </div>
+                <div class="folder" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
+                    <span class="folder-tab" aria-hidden="true"></span>
+                    <span class="folder-front"></span>
+                    <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-10.webp" alt="Poster 10 — Kim Petras"></span>
+                </div>
+                <div class="folder" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
+                    <span class="folder-tab" aria-hidden="true"></span>
+                    <span class="folder-front"></span>
+                    <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-11.webp" alt="Poster 11 — Kim Petras"></span>
+                </div>
+                <div class="folder" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
+                    <span class="folder-tab" aria-hidden="true"></span>
+                    <span class="folder-front"></span>
+                    <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-12.webp" alt="Poster 12 — Kim Petras"></span>
+                </div>
+                <div class="folder" role="button" tabindex="0" aria-expanded="false" style="--r: 0.707">
+                    <span class="folder-tab" aria-hidden="true"></span>
+                    <span class="folder-front"></span>
+                    <span class="folder-sheet"><img loading="lazy" src="projects/posters/webp/poster-13.webp" alt="Poster 13 — Kim Petras"></span>
                 </div>
             </div>
 
@@ -1307,6 +1348,11 @@
                     <img src="projects/posters/webp/poster-6.webp" alt="Poster 6" loading="lazy">
                     <img src="projects/posters/webp/poster-7.webp" alt="Poster 7 — Allie X" loading="lazy">
                     <img src="projects/posters/webp/poster-8.webp" alt="Poster 8" loading="lazy">
+                    <img src="projects/posters/webp/poster-9.webp" alt="Poster 9 — Kim Petras" loading="lazy">
+                    <img src="projects/posters/webp/poster-10.webp" alt="Poster 10 — Kim Petras" loading="lazy">
+                    <img src="projects/posters/webp/poster-11.webp" alt="Poster 11 — Kim Petras" loading="lazy">
+                    <img src="projects/posters/webp/poster-12.webp" alt="Poster 12 — Kim Petras" loading="lazy">
+                    <img src="projects/posters/webp/poster-13.webp" alt="Poster 13 — Kim Petras" loading="lazy">
                     <img src="projects/posters/webp/poster-1.webp" alt="" aria-hidden="true" loading="lazy">
                     <img src="projects/posters/webp/poster-2.webp" alt="" aria-hidden="true" loading="lazy">
                     <img src="projects/posters/webp/poster-3.webp" alt="" aria-hidden="true" loading="lazy">
@@ -1315,6 +1361,11 @@
                     <img src="projects/posters/webp/poster-6.webp" alt="" aria-hidden="true" loading="lazy">
                     <img src="projects/posters/webp/poster-7.webp" alt="" aria-hidden="true" loading="lazy">
                     <img src="projects/posters/webp/poster-8.webp" alt="" aria-hidden="true" loading="lazy">
+                    <img src="projects/posters/webp/poster-9.webp" alt="" aria-hidden="true" loading="lazy">
+                    <img src="projects/posters/webp/poster-10.webp" alt="" aria-hidden="true" loading="lazy">
+                    <img src="projects/posters/webp/poster-11.webp" alt="" aria-hidden="true" loading="lazy">
+                    <img src="projects/posters/webp/poster-12.webp" alt="" aria-hidden="true" loading="lazy">
+                    <img src="projects/posters/webp/poster-13.webp" alt="" aria-hidden="true" loading="lazy">
                 </div>
             </div>
         </section>
@@ -1720,7 +1771,7 @@
                 if (!track) return;
                 track.style.animation = 'none';   // JS assume o controle (CSS fica de fallback)
                 // segundos por volta (só vale quando o carrossel está visível)
-                const dur = track.classList.contains('posters-track') ? 35
+                const dur = track.classList.contains('posters-track') ? 57
                     : track.classList.contains('uq-track') ? 53
                     : track.classList.contains('etc-track') ? 47
                     : 60;
